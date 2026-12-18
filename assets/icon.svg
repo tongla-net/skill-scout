@@ -4,29 +4,12 @@
       <stop offset="0" stop-color="#1F4078"/>
       <stop offset="1" stop-color="#091A35"/>
     </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F1E3"/>
+      <stop offset="1" stop-color="#F0B543"/>
+    </linearGradient>
   </defs>
-  <rect x="0" y="0" width="512" height="512" rx="113" fill="url(#navy)"/>
-  <rect x="0" y="0" width="512" height="266" rx="113" fill="#FFFFFF" opacity="0.07"/>
-  <circle cx="256" cy="256" r="182" fill="none" stroke="#F5B84C" stroke-width="14"/>
-  <g stroke="#F5B84C" stroke-width="7" stroke-linecap="round">
-    <line x1="256" y1="83" x2="256" y2="65"/>
-    <line x1="429" y1="256" x2="447" y2="256"/>
-    <line x1="256" y1="429" x2="256" y2="447"/>
-    <line x1="83" y1="256" x2="65" y2="256"/>
-  </g>
-  <polygon fill="#7FA8D9" opacity="0.37"
-    points="359.2,359.2 256,308 152.8,359.2 204,256 152.8,152.8 256,204 359.2,152.8 308,256"/>
-  <g>
-    <polygon fill="#D69E38" points="256,102 256,256 214.3,214.3"/>
-    <polygon fill="#F7F1E3" points="256,102 256,256 297.7,214.3"/>
-    <polygon fill="#D69E38" points="410,256 256,256 297.7,214.3"/>
-    <polygon fill="#F7F1E3" points="410,256 256,256 297.7,297.7"/>
-    <polygon fill="#D69E38" points="256,410 256,256 297.7,297.7"/>
-    <polygon fill="#F7F1E3" points="256,410 256,256 214.3,297.7"/>
-    <polygon fill="#D69E38" points="102,256 256,256 214.3,297.7"/>
-    <polygon fill="#F7F1E3" points="102,256 256,256 214.3,214.3"/>
-  </g>
-  <polygon fill="#FF6B57"
-    points="384.5,127.5 268.7,268.7 210.3,301.7 243.3,243.3"/>
-  <circle cx="256" cy="256" r="27" fill="#091A35" stroke="#F5B84C" stroke-width="5"/>
+  <rect width="512" height="512" rx="115" fill="url(#navy)"/>
+  <path fill="url(#star)"
+    d="M 256 101 Q 256 256 411 256 Q 256 256 256 411 Q 256 256 101 256 Q 256 256 256 101 Z"/>
 </svg>

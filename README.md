@@ -2,7 +2,7 @@
   <img src="assets/icon.svg" width="110" alt="skill-scout logo"/>
 </div>
 
-# skill-scout 🧭
+# skill-scout
 
 **开工技能自检** —— 一个面向普通用户的 agent 元技能：你只管说"帮我做个 XX"，
 agent 开工前会自己判断有没有现成的技能能做得更好；缺就去开源技能生态找，

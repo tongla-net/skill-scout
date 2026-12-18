@@ -69,57 +69,36 @@ def polar(cx, cy, ang, r):
     return (cx + r * math.cos(ang), cy + r * math.sin(ang))
 
 
-def draw_badge(size):
-    s = size
-    img = rounded_gradient((s, s), radius=int(s * 0.22), top=NAVY_TOP, bottom=NAVY_BOT)
-    d = ImageDraw.Draw(img)
-    cx = cy = s / 2
-    ring_r = s * 0.355
-    d.ellipse([cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r],
-              outline=GOLD, width=max(3, int(s * 0.028)))
-    # tick marks at N/E/S/W on the ring
-    tick = s * 0.018
-    for ang in (-math.pi / 2, 0, math.pi / 2, math.pi):
-        x1, y1 = polar(cx, cy, ang, ring_r - tick)
-        x2, y2 = polar(cx, cy, ang, ring_r + tick)
-        d.line([x1, y1, x2, y2], fill=GOLD, width=max(2, int(s * 0.014)))
-
-    # minor diagonal star (steel, dim)
-    minor_r, minor_in = s * 0.285, s * 0.10
+def sparkle_polygon(cx, cy, r_out, steps=16):
+    """Classic concave 4-point sparkle (like ✦): quadratic bezier edges with
+    control at the center give the concave sides."""
+    tips = [(cx, cy - r_out), (cx + r_out, cy), (cx, cy + r_out), (cx - r_out, cy)]
+    c = (cx, cy)
     pts = []
-    for i in range(8):
-        ang = math.pi / 4 + i * math.pi / 4
-        r = minor_r if i % 2 == 0 else minor_in
-        pts.append(polar(cx, cy, ang, r))
-    d.polygon(pts, fill=STEEL + (95,))
+    for i in range(4):
+        p0, p1 = tips[i], tips[(i + 1) % 4]
+        for j in range(steps):
+            t = j / steps
+            x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t ** 2 * p1[0]
+            y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t ** 2 * p1[1]
+            pts.append((x, y))
+    return pts
 
-    # main 4-point compass rose, faceted light/dark per half-point
-    R, rin = s * 0.30, s * 0.115
-    cardinals = [-math.pi / 2, 0.0, math.pi / 2, math.pi]
-    for ang in cardinals:
-        left = ang - math.pi / 4
-        right = ang + math.pi / 4
-        tip = polar(cx, cy, ang, R)
-        d.polygon([tip, (cx, cy), polar(cx, cy, left, rin)], fill=GOLD_DEEP)
-        d.polygon([tip, (cx, cy), polar(cx, cy, right, rin)], fill=CREAM)
 
-    # scout needle pointing NE (coral), slim kite
-    ang = -math.pi / 4
-    tip = polar(cx, cy, ang, R * 1.18)
-    tail = polar(cx, cy, ang + math.pi, R * 0.42)
-    perp = ang + math.pi / 2
-    hw = s * 0.035
-    d.polygon([tip,
-               polar(cx, cy, perp, hw),
-               tail,
-               polar(cx, cy, perp + math.pi, hw)], fill=CORAL)
-
-    # center cap
-    cap_r = s * 0.052
-    d.ellipse([cx - cap_r, cy - cap_r, cx + cap_r, cy + cap_r],
-              fill=tuple(NAVY_BOT) + (255,), outline=GOLD, width=max(2, int(s * 0.010)))
-
-    img = add_gloss(img, radius=int(s * 0.22))
+def draw_badge(size):
+    """Simplified mark: navy rounded square + one concave sparkle."""
+    s = size
+    img = rounded_gradient((s, s), radius=int(s * 0.225), top=NAVY_TOP, bottom=NAVY_BOT)
+    pts = sparkle_polygon(s / 2, s / 2, s * 0.30)
+    grad = Image.new("RGBA", (s, s))
+    gd = ImageDraw.Draw(grad)
+    for y in range(s):
+        t = y / max(1, s - 1)
+        c = tuple(int(CREAM[k] + (GOLD[k] - CREAM[k]) * t) for k in range(3)) + (255,)
+        gd.line([(0, y), (s, y)], fill=c)
+    mask = Image.new("L", (s, s), 0)
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    img.paste(grad, (0, 0), mask)
     return img
 
 
