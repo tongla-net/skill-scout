@@ -1,6 +1,6 @@
 ---
 name: skill-scout
-description: "Pre-flight skill check before starting non-trivial tasks. Use when the user asks for a deliverable (document, report, spreadsheet, slide deck, diagram/chart, web page or component, scraper/browser automation, image processing, office automation, data query, publishing, video/audio script, storyboard, copywriting) without specifying HOW: check installed skills first; if none covers it, scout the open skill ecosystem (skills.sh / npx skills / find-skills), vet the candidate's source and content safety, then ask the user ONCE whether to install it before starting work. Never install silently; never re-propose declined pairs; stay silent on small tasks and small talk. 触发词：开工自检、有没有现成技能、帮我做个文档/表格/PPT/图表/页面/爬虫/报告/视频脚本/文案/剧本时的主动补位。"
+description: "Pre-flight skill check before starting non-trivial tasks. Use whenever the user asks for a deliverable an installed skill might cover — documents/reports/resumes/contracts/meeting notes/emails, translation, spreadsheets/data analysis/SQL, slides/posters, PDF handling/OCR, Word generation, format conversion, charts/diagrams/architecture/mind maps, logos/icons/illustrations/brand kits, UI & frontend, image processing, web scraping/browser automation/online research, video scripts/storyboards/subtitles/copywriting, publishing/SEO, office automation, weather/travel/enterprise/meeting/music lookups, code review, Chrome extensions, network configs — without specifying HOW: check installed skills first (inventory script provided), announce usage in one line (no confirmation), and if uncovered, scout the ecosystem (skills.sh / npx skills / find-skills), vet with the bundled risk scanner, then ask ONCE to install. Never install silently; never re-propose declined pairs; silent on chat/Q&A/small tweaks. 触发词：开工自检、有没有现成技能，以及用户要\"做个/写个/查个/翻译/画个/处理\"任何成品交付物时的主动补位（报告/简历/合同/纪要/邮件/表格/PPT/海报/PDF/图表/架构图/Logo/插画/网页/爬虫/视频脚本/文案/翻译/调研/天气/车票）。"
 ---
 
 # Skill Scout — 开工技能自检
@@ -19,9 +19,25 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 | 用户拒绝过该"任务域-技能"组合 | 直接干活，不再提（先读 `declined.md`） |
 | 闲聊 / 问答 / 几分钟能完成的小改动 | 全程沉默 |
 
-常见技能域：文档与报告生成、Excel/CSV 处理、PPT、图表画图、前端页面与组件、
-网页抓取与浏览器自动化、图像处理、办公自动化、数据查询、排版发布、
-视频/音频脚本与分镜、文案与剧本创作。
+### 常见技能域（自检覆盖清单）
+
+| 域 | 典型任务举例 |
+| --- | --- |
+| 文档写作 | 报告/论文/简历/合同/标书/BP、会议纪要、周报日报、邮件与商务信函、博客/教程/新闻稿 |
+| 翻译润色 | 中外互译、长文润色、风格改写（要交付成品的场合） |
+| 数据表格 | Excel/CSV 处理、数据清洗与分析、SQL 查询与建模、数据可视化 |
+| 演示发布 | PPT/幻灯片、海报/banner/封面、网页 demo、排版发布、SEO 文案 |
+| 图表图示 | 统计图表、架构图/流程图/时序图、思维导图、甘特图/路线图 |
+| 设计视觉 | Logo/图标/插画、UI/UX 与前端页面组件、图像处理（抠图/证件照/压缩/格式转换）、品牌 VI |
+| 音视频 | 视频脚本/分镜、字幕、播客脚本、配音文案、剪辑素材清单 |
+| 网络信息 | 联网搜索/深度调研、网页抓取、浏览器自动化、社交媒体内容、动态渲染页面 |
+| 文件格式 | PDF 读写/合并/拆分/OCR、Word 生成、Markdown 转换、格式互转 |
+| 生活查询 | 天气、火车票、地图/导航、企业工商信息、会议管理、音乐点播 |
+| 开发辅助 | 代码审查/PR 评审、Chrome 扩展、网络设备配置、K8s/部署排障 |
+| 办公协作 | 工单系统同步、日程管理、批量邮件处理 |
+
+**不触发**（沉默）：闲聊与问答、纯代码实现（用户没要交付物格式）、语法错别字
+修正、几分钟能直接完成的小改动。
 
 **兜底判断（自检宽、提议严）**：凡产出"会拿去使用、发布或交给第三方"的成品
 交付物（脚本、方案、文档、设计、数据集等），即使不在上表中也**先查一眼已装
@@ -34,6 +50,7 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
    有覆盖的，直接按对应技能执行，并在开工前用一句话公告（**无需确认**）：
    > 🧭 本次任务将使用：`<技能A>`（<为什么>）、`<技能B>`（<为什么>）
    没有任何已装技能覆盖 → 跳过公告，进入第 2 步。
+   即使宿主已自动加载了某个匹配技能（目录直接命中），也照常公告，让用户看得见。
 2. **判断域** — 任务落在常见技能域或命中兜底判断才继续；否则直接干活。
 3. **检索生态** — 按任务域找 1–2 个候选：
    - 有 `find-skills` 技能或 `npx skills` CLI 就用它们；
@@ -97,8 +114,9 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 ## English quick reference
 
 1. Check installed skills first (inventory script: `scripts/installed_skills.py`) — if covered, announce which skills this task will use (one line, no confirmation) and proceed.
-2. No coverage + common skill domain → scout the ecosystem
-   (skills.sh / `npx skills` / find-skills).
+2. No coverage + deliverable-type task (see domain matrix: documents, data, slides,
+   diagrams, design, audio/video, web research, file formats, lookups, dev-aid, collab)
+   → scout the ecosystem (skills.sh / `npx skills` / find-skills).
 3. Vet source and content safety — run `scripts/vet_skill.py <candidate-dir>` for a
    0-100 risk score, then apply `references/vetting-checklist.md`; any hard-veto hit → skip silently.
 4. Propose ONCE before starting; install only with explicit user consent. Log every
