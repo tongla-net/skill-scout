@@ -26,6 +26,7 @@ installs only with your consent**.
 | Unknown skills → agent hand-rolls, quality is luck | No coverage → agent scouts the open ecosystem for candidates |
 | Installing = mystery box, unknown contents | Proposals show source, stars, purpose — you approve before install |
 | Recommendations get annoying, you endure | One decline is remembered, never re-proposed |
+| Needs evolve mid-task (a design request in the middle of coding) | Pivot = re-check — the new goal gets the same scouting, no discount |
 
 ## Workflow
 
@@ -44,6 +45,20 @@ Task received
               ├─ yes → install, then continue the task
               └─ no  → log to declined.md, hand-roll immediately
 ```
+
+## Mid-task pivots
+
+Needs evolve during long sessions — you didn't plan to make a diagram when the
+task started. On any **pivot signal**, the new goal is treated as a **new task**
+and re-checked (installed skills announced, missing ones proposed; the
+interruption budget resets per pivot):
+
+- **New subtask** — "also…", "and one more thing…"
+- **Deliverable-type switch** — code → diagram/table/PDF, text → image/video
+- **Rework** — "redesign it / different style / this looks off, redo"
+- **Unrelated new topic**
+
+Wording-level tweaks don't trigger a re-check.
 
 ## Coverage (pre-flight checklist, 12 domains)
 
