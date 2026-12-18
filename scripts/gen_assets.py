@@ -159,7 +159,7 @@ def draw_banner():
     tag = "每一次动手，都用对的技能 · The right skill, every time work begins"
     feat = "announce installed skills · scout the ecosystem · install with consent"
     f_word = fit_font(d, word, FONT_BOLD, 116, 72, max_w)
-    f_tag = fit_font(d, tag, FONT_CN, 42, 30, max_w)
+    f_tag = fit_font(d, tag, FONT_CN, 42, 22, max_w)
     f_small = fit_font(d, feat, FONT_CN, 26, 18, max_w)
 
     d.text((x, 170), word, font=f_word, fill=WHITE)
