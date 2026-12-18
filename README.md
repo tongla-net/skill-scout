@@ -1,0 +1,100 @@
+# skill-scout 🧭
+
+**开工技能自检** —— 一个面向普通用户的 agent 元技能：你只管说"帮我做个 XX"，
+agent 开工前会自己判断有没有现成的技能能做得更好；缺就去开源技能生态找，
+**问你一句、经你同意再装**。
+
+> 为什么做这个：技能生态最大的摩擦不是没有技能，而是**你不知道有技能**。
+> `find-skills` 能成为 skills.sh 排名第一的技能（百万级安装），恰恰证明
+> "发现"是这个生态的第一瓶颈。skill-scout 把"用户主动问"升级成
+> "agent 主动查、主动提议、经同意再装"。
+
+## 它解决什么问题
+
+| 没有 skill-scout | 有 skill-scout |
+| --- | --- |
+| 你必须自己知道"有个技能能干这个" | agent 开工前自动判断需不需要技能 |
+| 不知道有什么技能 → agent 闷头手搓，质量看运气 | 无覆盖时自动检索开源生态，找到候选 |
+| 装技能 = 盲盒，不知道装的是什么 | 提议时展示来源、热度、作用，你点头才装 |
+| 被推荐烦了只能一直忍 | 拒绝一次就记住，不再重复推销 |
+
+## 工作流
+
+```text
+接到任务
+  │
+  ├─ 已装技能有覆盖？ ──→ 直接用对应技能
+  │
+  ├─ 小任务/闲聊？ ────→ 直接干活，全程沉默
+  │
+  └─ 无覆盖 + 常见技能域？
+        │
+        ├─ 检索生态（skills.sh / npx skills / find-skills）
+        ├─ 安全核查（来源 + 内容，一票否决制）
+        └─ 开工前问一句："用 XX 技能能做得更好，要装吗？"
+              ├─ 装 → 装完继续任务
+              └─ 不装 → 记入 declined.md，立即开始手搓
+```
+
+## 安装
+
+### 方式一：作为技能安装（推荐）
+
+适用于支持 SKILL.md 规范的 agent（DSH、Claude Code、Codex 等）。把本仓库
+克隆到对应 agent 的技能目录：
+
+```bash
+# DSH
+git clone https://github.com/tongla-net/skill-scout.git ~/.dsh/skills/skill-scout
+
+# Claude Code
+git clone https://github.com/tongla-net/skill-scout.git ~/.claude/skills/skill-scout
+```
+
+之后正常使用即可：agent 会在非平凡任务开工前自动触发自检。
+
+### 方式二：零依赖全局指令（不装任何东西）
+
+把 [`AGENTS-RULE.md`](AGENTS-RULE.md) 的内容直接贴进你的全局指令文件
+（DSH 的 `~/.dsh/AGENTS.md`、Claude Code 的 `CLAUDE.md` 等）。
+效果相同，且不依赖技能触发机制——常驻规则可靠性更高，适合"只要能用就行"的场景。
+
+## 设计纪律（为什么它不会烦人）
+
+1. **一次任务最多打断 1 次**，且在开工前问，不在干活中途打断。
+2. **安装必须用户批准**——第三方技能本质是注入给 agent 的指令，属于供应链风险，
+   绝不静默安装。提议时展示来源仓库、热度与作用。
+3. **拒绝有记忆**——拒绝过的"任务域-技能"组合记入 `declined.md`，不再重复推销。
+4. **宁缺毋滥**——只有"不装明显做不好"才提议；推荐疲劳是这类功能死亡的第一原因。
+
+## FAQ
+
+**Q：它会不会什么任务都来推销技能？**
+不会。触发条件是"非平凡任务 + 已装技能无覆盖 + 属于常见技能域"，三者同时满足才提议；
+闲聊、问答、小改动全程沉默。
+
+**Q：安装的技能安全吗？**
+提议前会按 [`references/vetting-checklist.md`](references/vetting-checklist.md)
+核查来源与内容，命中一票否决直接弃选；即便通过核查，也要你点头才装。
+
+**Q：和 find-skills 什么关系？**
+互补。find-skills 是"你问它答"的被动检索；skill-scout 是"agent 主动查、主动提议"
+的开工前自检，检索环节会优先复用已装的 find-skills。
+
+**Q：支持哪些 agent？**
+任何支持 SKILL.md 规范（name + description 触发）的 agent 都能用技能版；
+不支持技能机制的，用方式二的全局指令版。
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+**English**: skill-scout is a pre-flight skill check for agent users who don't know
+what skills exist. Before starting a non-trivial task, the agent checks installed
+skills, scouts the open skill ecosystem if nothing covers it, vets candidates for
+source and content safety, and asks the user ONCE whether to install — never
+silently, never re-proposing declined pairs, silent on small tasks.
+Drop this repo into your agent's skills directory (SKILL.md-compatible agents)
+or paste `AGENTS-RULE.md` into your global instructions file.
