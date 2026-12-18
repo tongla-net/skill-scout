@@ -43,7 +43,7 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 交付物（脚本、方案、文档、设计、数据集等），即使不在上表中也**先查一眼已装
 目录**——内部自检不打扰用户；只有走到"检索生态 + 提议"那一步才需要克制。
 
-## 工作流（一次任务最多打断 1 次）
+## 工作流（一次任务最多打断 1 次；转向视为新任务，预算重算）
 
 1. **先查已装并公告** — 对照当前会话的技能目录；目录注入不可靠或想盘点全量时，运行
    `python <本技能目录>/scripts/installed_skills.py`（`--md` 输出 markdown 表）获得确定性清单。
@@ -81,6 +81,21 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 - 公告固定一句话，放在任务正文之前，让用户一眼看到这个任务用了哪些技能。
 - "大概率会用"用宽口径判断：只要开工路径上会加载或参考某技能（画图分流、
   写作指导、检索工具、技能目录里的专项能力等），就公告。
+
+## 任务转向：重新自检（Mid-task pivot re-check）
+
+长会话里需求会进化——开工时没想到后面要做图、做表、做页面。**检测到转向信号，
+就把转向后的目标当作新任务重新自检**：
+
+转向信号（任一命中）：
+- **新增子任务**："顺便…"、"另外再…"、"还要一个…"
+- **产出物类型切换**：代码 → 图/表格/PDF，文本 → 图像/视频
+- **返工修正**："重新设计/换一种风格/不好看重做"
+- **无关新话题开场**（与当前任务无关的新请求）
+
+行为：重新执行工作流第 1-2 步（先查已装并公告；缺且属于常见域 → 检索 + 提议）。
+**打断预算按新任务重新计算**：每次转向最多 1 次提议。
+仅措辞润色、错别字级别的微调不算转向，不触发。
 
 ## 安装后
 
@@ -122,4 +137,6 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 4. Propose ONCE before starting; install only with explicit user consent. Log every
    proposal in `proposal-log.jsonl`; declines also go to `declined.md`.
 5. Record declines in `declined.md`; stay silent on small tasks and small talk.
+6. Mid-task pivot (new subtask, deliverable-type switch, "redo it differently")
+   → treat as a new task: re-run steps 1-2; the one-proposal budget resets.
 

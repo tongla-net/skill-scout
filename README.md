@@ -147,6 +147,12 @@ Before proposing, candidates are scanned with
 hard-veto hit → skipped silently. Even after vetting, you approve before
 anything is installed.
 
+**Q: What if a new need pops up mid-task (e.g., a design request in the middle of coding)?**
+Pivot = re-check. New subtasks ("also…"), deliverable-type switches (code →
+diagram/PDF), and "redo it differently" signals all make the agent re-run the
+check for the new goal — announce installed skills, propose missing ones
+(max 1 per pivot). Wording-level tweaks don't trigger.
+
 **Q: Why announce when using already-installed skills?**
 Announcing costs zero confirmations and zero interruptions — what you want is
 to *see* which skills a task uses. Only **uninstalled** skills go through the
