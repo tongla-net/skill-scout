@@ -59,6 +59,22 @@ git clone https://github.com/tongla-net/skill-scout.git ~/.claude/skills/skill-s
 （DSH 的 `~/.dsh/AGENTS.md`、Claude Code 的 `CLAUDE.md` 等）。
 效果相同，且不依赖技能触发机制——常驻规则可靠性更高，适合"只要能用就行"的场景。
 
+## 项目结构（以及为什么代码这么少）
+
+```text
+skill-scout/
+├── SKILL.md                        # 技能本体：触发描述 + 工作流 + 话术模板
+├── AGENTS-RULE.md                  # 零依赖版：贴进全局指令即可生效
+├── references/vetting-checklist.md # 候选技能安全核查清单（一票否决制）
+├── scripts/installed_skills.py     # 已装技能盘点：确定性清单，避免模型漏报
+└── declined.md                     # 拒绝记忆：用户说过的"不"不再重复
+```
+
+技能分两类：**判断/流程型**（本体是给 agent 的说明书，agent 就是运行时）和
+**确定性产出型**（SVG 生成、文档转换、大数据检索——LLM 不可靠的部分才需要代码）。
+skill-scout 的核心是"该不该提议"的判断，所以主体是指令；唯一必须确定性的环节
+——扫描技能目录生成清单——交给了 `scripts/installed_skills.py`（纯标准库，Python 3.8+）。
+
 ## 设计纪律（为什么它不会烦人）
 
 1. **一次任务最多打断 1 次**，且在开工前问，不在干活中途打断。

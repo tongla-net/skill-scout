@@ -29,7 +29,9 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 
 ## 工作流（一次任务最多打断 1 次）
 
-1. **先查已装并公告** — 对照当前会话的技能目录：有覆盖的，直接按对应技能执行，并在开工前用一句话公告（**无需确认**）：
+1. **先查已装并公告** — 对照当前会话的技能目录；目录注入不可靠或想盘点全量时，运行
+   `python <本技能目录>/scripts/installed_skills.py`（`--md` 输出 markdown 表）获得确定性清单。
+   有覆盖的，直接按对应技能执行，并在开工前用一句话公告（**无需确认**）：
    > 🧭 本次任务将使用：`<技能A>`（<为什么>）、`<技能B>`（<为什么>）
    没有任何已装技能覆盖 → 跳过公告，进入第 2 步。
 2. **判断域** — 任务落在常见技能域或命中兜底判断才继续；否则直接干活。
@@ -81,7 +83,7 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 
 ## English quick reference
 
-1. Check installed skills first — if covered, announce which skills this task will use (one line, no confirmation) and proceed.
+1. Check installed skills first (inventory script: `scripts/installed_skills.py`) — if covered, announce which skills this task will use (one line, no confirmation) and proceed.
 2. No coverage + common skill domain → scout the ecosystem
    (skills.sh / `npx skills` / find-skills).
 3. Vet source and content safety (`references/vetting-checklist.md`); any
