@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icon.svg?v=2" width="110" alt="skill-scout logo"/>
+  <img src="assets/mark.svg" width="110" alt="skill-scout logo"/>
 </div>
 
 # skill-scout
