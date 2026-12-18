@@ -38,10 +38,12 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 3. **检索生态** — 按任务域找 1–2 个候选：
    - 有 `find-skills` 技能或 `npx skills` CLI 就用它们；
    - 否则检索 [skills.sh](https://skills.sh)。
-4. **安全核查** — 按 [`references/vetting-checklist.md`](references/vetting-checklist.md)
-   核查来源与内容；任何一条"一票否决"命中 → 弃选，不提议。
-5. **提议** — 开工前用下方模板问一句；**用户同意才安装**；拒绝则记入
-   `declined.md`，并立即开始手头任务。
+4. **安全核查** — 先跑 `python <本技能目录>/scripts/vet_skill.py <候选目录>`（`--json`
+   机器可读）拿 0-100 风险分与命中项；再用 [`references/vetting-checklist.md`](references/vetting-checklist.md)
+   人工复核模式扫不出的语义类风险。任何"一票否决"命中（脚本或人工）→ 弃选，不提议。
+5. **提议** — 开工前用下方模板问一句；**用户同意才安装**；无论结果如何，向本技能目录的
+   `proposal-log.jsonl` 追加一行记录（格式见下）；拒绝则同时记入 `declined.md`，
+   并立即开始手头任务。
 
 ## 提议话术模板
 
@@ -81,13 +83,25 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 - <任务域> → <技能名>（<YYYY-MM-DD> 拒绝，<可选原因>）
 ```
 
+## proposal-log.jsonl 格式
+
+每次提议（无论结果）追加一行 JSON，作为审计与调优数据：
+
+```json
+{"date":"2026-12-18","domain":"视频脚本","candidate":"xxx","source":"https://github.com/...","action":"proposed","note":""}
+```
+
+`action` 取值：`proposed`（已提议，等答复）/ `installed`（同意并已安装）/
+`declined`（拒绝，同步记入 declined.md）/ `rolled-back`（装后回退）。
+
 ## English quick reference
 
 1. Check installed skills first (inventory script: `scripts/installed_skills.py`) — if covered, announce which skills this task will use (one line, no confirmation) and proceed.
 2. No coverage + common skill domain → scout the ecosystem
    (skills.sh / `npx skills` / find-skills).
-3. Vet source and content safety (`references/vetting-checklist.md`); any
-   hard-veto hit → skip silently.
-4. Propose ONCE before starting; install only with explicit user consent.
+3. Vet source and content safety — run `scripts/vet_skill.py <candidate-dir>` for a
+   0-100 risk score, then apply `references/vetting-checklist.md`; any hard-veto hit → skip silently.
+4. Propose ONCE before starting; install only with explicit user consent. Log every
+   proposal in `proposal-log.jsonl`; declines also go to `declined.md`.
 5. Record declines in `declined.md`; stay silent on small tasks and small talk.
 

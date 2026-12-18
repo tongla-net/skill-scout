@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/icon.svg" width="110" alt="skill-scout logo"/>
+</div>
+
 # skill-scout 🧭
 
 **开工技能自检** —— 一个面向普通用户的 agent 元技能：你只管说"帮我做个 XX"，
@@ -40,16 +44,22 @@ agent 开工前会自己判断有没有现成的技能能做得更好；缺就�
 
 ### 方式一：作为技能安装（推荐）
 
-适用于支持 SKILL.md 规范的 agent（DSH、Claude Code、Codex 等）。把本仓库
-克隆到对应 agent 的技能目录：
+适用于支持 SKILL.md 规范的 agent（DSH、Claude Code、Codex 等）。
 
 ```bash
-# DSH
-git clone https://github.com/tongla-net/skill-scout.git ~/.dsh/skills/skill-scout
-
-# Claude Code
-git clone https://github.com/tongla-net/skill-scout.git ~/.claude/skills/skill-scout
+# macOS / Linux
+git clone https://github.com/tongla-net/skill-scout.git
+cd skill-scout && ./install.sh
 ```
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/tongla-net/skill-scout.git
+cd skill-scout; powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+安装脚本自动探测本机已有的 agent（`.dsh` / `.claude` / `.codex`）并装入其技能目录；
+更新时加 `-Force` / `--force`。也可以手动 clone 后把仓库内容拷到对应技能目录。
 
 之后正常使用即可：agent 会在非平凡任务开工前自动触发自检。
 
@@ -67,13 +77,16 @@ skill-scout/
 ├── AGENTS-RULE.md                  # 零依赖版：贴进全局指令即可生效
 ├── references/vetting-checklist.md # 候选技能安全核查清单（一票否决制）
 ├── scripts/installed_skills.py     # 已装技能盘点：确定性清单，避免模型漏报
-└── declined.md                     # 拒绝记忆：用户说过的"不"不再重复
+├── scripts/vet_skill.py            # 候选技能风险扫描：0-100 分 + 一票否决检测
+├── install.sh / install.ps1        # 一键安装（自动探测 .dsh/.claude/.codex）
+└── declined.md / proposal-log.jsonl # 拒绝记忆 + 提议审计日志
 ```
 
 技能分两类：**判断/流程型**（本体是给 agent 的说明书，agent 就是运行时）和
 **确定性产出型**（SVG 生成、文档转换、大数据检索——LLM 不可靠的部分才需要代码）。
-skill-scout 的核心是"该不该提议"的判断，所以主体是指令；唯一必须确定性的环节
-——扫描技能目录生成清单——交给了 `scripts/installed_skills.py`（纯标准库，Python 3.8+）。
+skill-scout 的核心是"该不该提议"的判断，所以主体是指令；两个必须确定性的环节
+——盘点已装技能（`installed_skills.py`）和扫描候选风险（`vet_skill.py`）——
+交给了代码，其余判断留给模型。
 
 ## 设计纪律（为什么它不会烦人）
 
