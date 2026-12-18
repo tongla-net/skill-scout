@@ -1,6 +1,6 @@
 ---
 name: skill-scout
-description: "Pre-flight skill check before starting non-trivial tasks. Use when the user asks for a deliverable (document, report, spreadsheet, slide deck, diagram/chart, web page or component, scraper/browser automation, image processing, office automation, data query, publishing) without specifying HOW: check installed skills first; if none covers it, scout the open skill ecosystem (skills.sh / npx skills / find-skills), vet the candidate's source and content safety, then ask the user ONCE whether to install it before starting work. Never install silently; never re-propose declined pairs; stay silent on small tasks and small talk. 触发词：开工自检、有没有现成技能、帮我做个文档/表格/PPT/图表/页面/爬虫/报告时的主动补位。"
+description: "Pre-flight skill check before starting non-trivial tasks. Use when the user asks for a deliverable (document, report, spreadsheet, slide deck, diagram/chart, web page or component, scraper/browser automation, image processing, office automation, data query, publishing, video/audio script, storyboard, copywriting) without specifying HOW: check installed skills first; if none covers it, scout the open skill ecosystem (skills.sh / npx skills / find-skills), vet the candidate's source and content safety, then ask the user ONCE whether to install it before starting work. Never install silently; never re-propose declined pairs; stay silent on small tasks and small talk. 触发词：开工自检、有没有现成技能、帮我做个文档/表格/PPT/图表/页面/爬虫/报告/视频脚本/文案/剧本时的主动补位。"
 ---
 
 # Skill Scout — 开工技能自检
@@ -20,12 +20,17 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 | 闲聊 / 问答 / 几分钟能完成的小改动 | 全程沉默 |
 
 常见技能域：文档与报告生成、Excel/CSV 处理、PPT、图表画图、前端页面与组件、
-网页抓取与浏览器自动化、图像处理、办公自动化、数据查询、排版发布。
+网页抓取与浏览器自动化、图像处理、办公自动化、数据查询、排版发布、
+视频/音频脚本与分镜、文案与剧本创作。
+
+**兜底判断（自检宽、提议严）**：凡产出"会拿去使用、发布或交给第三方"的成品
+交付物（脚本、方案、文档、设计、数据集等），即使不在上表中也**先查一眼已装
+目录**——内部自检不打扰用户；只有走到"检索生态 + 提议"那一步才需要克制。
 
 ## 工作流（一次任务最多打断 1 次）
 
 1. **先查已装** — 对照当前会话的技能目录；有覆盖就直接用对应技能，结束。
-2. **判断域** — 任务落在常见技能域才继续；否则直接干活。
+2. **判断域** — 任务落在常见技能域或命中兜底判断才继续；否则直接干活。
 3. **检索生态** — 按任务域找 1–2 个候选：
    - 有 `find-skills` 技能或 `npx skills` CLI 就用它们；
    - 否则检索 [skills.sh](https://skills.sh)。
