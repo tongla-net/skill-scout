@@ -3,10 +3,10 @@ name: skill-scout
 description: "Pre-flight skill check before starting non-trivial tasks. Use whenever the user asks for a deliverable an installed skill might cover — documents/reports/resumes/contracts/meeting notes/emails, translation, spreadsheets/data analysis/SQL, slides/posters, PDF handling/OCR, Word generation, format conversion, charts/diagrams/architecture/mind maps, logos/icons/illustrations/brand kits, UI & frontend, image processing, web scraping/browser automation/online research, video scripts/storyboards/subtitles/copywriting, publishing/SEO, office automation, weather/travel/enterprise/meeting/music lookups, code review, Chrome extensions, network configs — without specifying HOW: check installed skills first (inventory script provided), announce usage in one line (no confirmation), and if uncovered, scout the ecosystem (skills.sh / npx skills / find-skills), vet with the bundled risk scanner, then ask ONCE to install. Never install silently; never re-propose declined pairs; silent on chat/Q&A/small tweaks. 触发词：开工自检、有没有现成技能，以及用户要\"做个/写个/查个/翻译/画个/处理\"任何成品交付物时的主动补位（报告/简历/合同/纪要/邮件/表格/PPT/海报/PDF/图表/架构图/Logo/插画/网页/爬虫/视频脚本/文案/翻译/调研/天气/车票）。"
 ---
 
-# Skill Scout — 开工技能自检
+# Skill Scout — 技能自检，随行全程
 
-给"不知道有什么技能"的普通用户设计的开工前自检：用户只说目标、不说实现方式时，
-先判断这个任务是否值得用一个技能去做；缺技能就去开源生态找，**问一句，经同意再装**。
+给"不知道有什么技能"的普通用户设计的随行自检：任务开工、以及中途转向时，
+agent 都会先判断有没有对的技能；缺技能就去开源生态找，**问一句，经同意再装**。
 
 核心价值排序：**不折腾用户 > 用上更好的技能 > 闷头手搓**。
 

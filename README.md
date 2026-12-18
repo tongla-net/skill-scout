@@ -6,10 +6,11 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**Pre-flight skill check** — an agent meta-skill for ordinary users. Just say
-"help me make X": before starting work, the agent checks whether an installed
-skill can do it better; if not, it scouts the open skill ecosystem,
-**asks you once, and installs only with your consent**.
+**The right skill, every time work begins** — an agent meta-skill for ordinary
+users. Just say "help me make X": whenever work starts — and whenever the plan
+changes mid-course — the agent checks whether an installed skill can do it
+better; if not, it scouts the open skill ecosystem, **asks you once, and
+installs only with your consent**.
 
 > Why: the biggest friction in the skill ecosystem isn't the lack of skills —
 > it's **not knowing they exist**. `find-skills` ranking #1 on skills.sh
