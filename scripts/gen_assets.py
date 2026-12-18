@@ -114,19 +114,52 @@ def fit_font(draw, text, path, start_size, min_size, max_width):
 
 
 def draw_banner():
+    """Single-background hero: navy gradient, gold sparkle sitting directly on
+    it (no nested badge), soft glow + one thin orbit ring for depth."""
     w, h = 1280, 640
     img = rounded_gradient((w, h), radius=0, top=NAVY_TOP, bottom=NAVY_BOT, horizontal=True)
-    badge = draw_badge(300)
-    img.alpha_composite(badge, (96, (h - 300) // 2))
+
+    cx, cy = 235, 322          # sparkle center
+    r_spark = 118              # sparkle radius
+
+    # soft glow behind the sparkle (steel tint, heavily blurred)
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([cx - 210, cy - 210, cx + 210, cy + 210],
+                                 fill=(127, 168, 217, 46))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70)))
 
     d = ImageDraw.Draw(img)
-    x = 460
-    max_w = w - x - 48  # keep a right margin
-    f_word = fit_font(d, "skill-scout", FONT_BOLD, 116, 72, max_w)
+    # thin orbit ring + two satellite dots
+    ring = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ring)
+    rr = int(r_spark * 1.55)
+    rd.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=GOLD + (80,), width=3)
+    for ang in (-0.6, 2.5):
+        sx, sy = polar(cx, cy, ang, rr)
+        rd.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=GOLD + (150,))
+    img.alpha_composite(ring.filter(ImageFilter.GaussianBlur(0.6)))
+
+    # sparkle pasted directly on the banner (gradient through star mask)
+    pts = sparkle_polygon(cx, cy, r_spark)
+    grad = Image.new("RGBA", (w, h))
+    gd = ImageDraw.Draw(grad)
+    for y in range(max(0, int(cy - r_spark)), min(h, int(cy + r_spark))):
+        t = (y - (cy - r_spark)) / (2 * r_spark)
+        c = tuple(int(CREAM[k] + (GOLD[k] - CREAM[k]) * t) for k in range(3)) + (255,)
+        gd.line([(0, y), (w, y)], fill=c)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    img.paste(grad, (0, 0), mask)
+
+    # wordmark block
+    d = ImageDraw.Draw(img)
+    x = 430
+    max_w = w - x - 48
     word = "skill-scout"
-    f_tag = fit_font(d, "开工技能自检 · Pre-flight skill check", FONT_CN, 42, 30, max_w)
     tag = "开工技能自检 · Pre-flight skill check"
     feat = "announce installed skills · scout the ecosystem · install with consent"
+    f_word = fit_font(d, word, FONT_BOLD, 116, 72, max_w)
+    f_tag = fit_font(d, tag, FONT_CN, 42, 30, max_w)
     f_small = fit_font(d, feat, FONT_CN, 26, 18, max_w)
 
     d.text((x, 170), word, font=f_word, fill=WHITE)
@@ -134,8 +167,7 @@ def draw_banner():
     d.rounded_rectangle([x, 318, x + tw, 326], radius=4, fill=GOLD)
     d.text((x, 350), tag, font=f_tag, fill=(159, 182, 217))
     d.text((x, 430), feat, font=f_small, fill=(120, 146, 186))
-    out = add_gloss(img, radius=18)
-    return out
+    return img
 
 
 def main():

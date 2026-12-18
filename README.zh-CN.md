@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner-1280x640.png" alt="skill-scout — 开工技能自检" width="100%"/>
+  <img src="assets/banner.png" alt="skill-scout — 开工技能自检" width="100%"/>
 </div>
 
 # skill-scout
