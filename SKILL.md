@@ -14,7 +14,7 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 
 | 情况 | 行为 |
 | --- | --- |
-| 非平凡任务 + 已装技能有覆盖 | 直接按对应技能执行（无需询问） |
+| 非平凡任务 + 已装技能有覆盖 | 直接使用并**开工公告**（一句话，无需确认） |
 | 非平凡任务 + 无覆盖 + 属于常见技能域 | 走下方工作流，开工前提议一次 |
 | 用户拒绝过该"任务域-技能"组合 | 直接干活，不再提（先读 `declined.md`） |
 | 闲聊 / 问答 / 几分钟能完成的小改动 | 全程沉默 |
@@ -29,7 +29,9 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 
 ## 工作流（一次任务最多打断 1 次）
 
-1. **先查已装** — 对照当前会话的技能目录；有覆盖就直接用对应技能，结束。
+1. **先查已装并公告** — 对照当前会话的技能目录：有覆盖的，直接按对应技能执行，并在开工前用一句话公告（**无需确认**）：
+   > 🧭 本次任务将使用：`<技能A>`（<为什么>）、`<技能B>`（<为什么>）
+   没有任何已装技能覆盖 → 跳过公告，进入第 2 步。
 2. **判断域** — 任务落在常见技能域或命中兜底判断才继续；否则直接干活。
 3. **检索生态** — 按任务域找 1–2 个候选：
    - 有 `find-skills` 技能或 `npx skills` CLI 就用它们；
@@ -51,6 +53,14 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 - 把 `<任务域> → <技能名>（<日期> 拒绝，<可选原因>）` 追加到本技能目录的
   `declined.md`，后续会话不再重复推销。
 
+## 开工公告（Announce, don't ask）
+
+- **公告 ≠ 提议**：公告只报"本次任务会用到哪些**已装**技能"，零确认、非阻塞；
+  提议只针对**未安装**技能，才需要用户点头。
+- 公告固定一句话，放在任务正文之前，让用户一眼看到这个任务用了哪些技能。
+- "大概率会用"用宽口径判断：只要开工路径上会加载或参考某技能（画图分流、
+  写作指导、检索工具、技能目录里的专项能力等），就公告。
+
 ## 安装后
 
 安装完成后按该技能自己的说明执行任务。若技能质量明显不行（跑不通、内容空洞、
@@ -71,7 +81,7 @@ description: "Pre-flight skill check before starting non-trivial tasks. Use when
 
 ## English quick reference
 
-1. Check installed skills first — use one if covered.
+1. Check installed skills first — if covered, announce which skills this task will use (one line, no confirmation) and proceed.
 2. No coverage + common skill domain → scout the ecosystem
    (skills.sh / `npx skills` / find-skills).
 3. Vet source and content safety (`references/vetting-checklist.md`); any

@@ -77,6 +77,10 @@ git clone https://github.com/tongla-net/skill-scout.git ~/.claude/skills/skill-s
 提议前会按 [`references/vetting-checklist.md`](references/vetting-checklist.md)
 核查来源与内容，命中一票否决直接弃选；即便通过核查，也要你点头才装。
 
+**Q：用已装技能时为什么还要公告一句？**
+公告零确认、不打断——你要的是"看得见这个任务用了什么技能"，而不是被询问。
+只有**未安装**技能才走"提议 → 用户批准 → 安装"流程；已装技能用一句话公告直接开工。
+
 **Q：和 find-skills 什么关系？**
 互补。find-skills 是"你问它答"的被动检索；skill-scout 是"agent 主动查、主动提议"
 的开工前自检，检索环节会优先复用已装的 find-skills。
