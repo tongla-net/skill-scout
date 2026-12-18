@@ -3,7 +3,7 @@
 
 Outputs (into assets/):
   icon-512.png      square app icon (badge)
-  banner-1280x640.png  GitHub social preview / README banner
+  banner-hero.png   GitHub social preview / README banner
 
 The vector master lives in assets/icon.svg; this script renders matching
 raster versions. Pure Pillow, no other dependencies. Pillow >= 10 recommended.
@@ -172,9 +172,9 @@ def draw_banner():
 
 def main():
     draw_badge(512).save(OUT / "icon-512.png")
-    draw_banner().save(OUT / "banner-1280x640.png")
+    draw_banner().save(OUT / "banner-hero.png")
     print(f"written: {OUT/'icon-512.png'}")
-    print(f"written: {OUT/'banner-1280x640.png'}")
+    print(f"written: {OUT/'banner-hero.png'}")
 
 
 if __name__ == "__main__":

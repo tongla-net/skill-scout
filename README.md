@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.png" alt="skill-scout — pre-flight skill check for agents" width="100%"/>
+  <img src="assets/banner-hero.png" alt="skill-scout — the right skill, every time work begins" width="100%"/>
 </div>
 
 # skill-scout
