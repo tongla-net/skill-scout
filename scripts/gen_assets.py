@@ -114,44 +114,46 @@ def fit_font(draw, text, path, start_size, min_size, max_width):
 
 
 def draw_banner():
-    """Single-background hero: navy gradient, gold sparkle sitting directly on
-    it (no nested badge), soft glow + one thin orbit ring for depth."""
+    """Light-theme hero (matches GitHub's default light page): soft blue-gray
+    gradient, navy sparkle + navy wordmark, gold rule and accents."""
     w, h = 1280, 640
-    img = rounded_gradient((w, h), radius=0, top=NAVY_TOP, bottom=NAVY_BOT, horizontal=True)
+    bg_top, bg_bot = (246, 249, 253), (232, 239, 248)
+    navy = (20, 41, 90)
+    navy_soft = (31, 64, 120)
+    steel = (74, 123, 181)
+    slate = (90, 110, 140)
+    faded = (138, 155, 181)
 
-    cx, cy = 235, 322          # sparkle center
-    r_spark = 118              # sparkle radius
+    img = rounded_gradient((w, h), radius=0, top=bg_top, bottom=bg_bot, horizontal=True)
 
-    # soft glow behind the sparkle (steel tint, heavily blurred)
+    cx, cy = 235, 322
+    r_spark = 118
+
     glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(glow).ellipse([cx - 210, cy - 210, cx + 210, cy + 210],
-                                 fill=(127, 168, 217, 46))
+                                 fill=(steel + (36,)))
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70)))
 
-    d = ImageDraw.Draw(img)
-    # thin orbit ring + two satellite dots
     ring = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     rd = ImageDraw.Draw(ring)
     rr = int(r_spark * 1.55)
-    rd.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=GOLD + (80,), width=3)
+    rd.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=navy_soft + (70,), width=3)
     for ang in (-0.6, 2.5):
         sx, sy = polar(cx, cy, ang, rr)
-        rd.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=GOLD + (150,))
+        rd.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=GOLD + (210,))
     img.alpha_composite(ring.filter(ImageFilter.GaussianBlur(0.6)))
 
-    # sparkle pasted directly on the banner (gradient through star mask)
     pts = sparkle_polygon(cx, cy, r_spark)
     grad = Image.new("RGBA", (w, h))
     gd = ImageDraw.Draw(grad)
     for y in range(max(0, int(cy - r_spark)), min(h, int(cy + r_spark))):
         t = (y - (cy - r_spark)) / (2 * r_spark)
-        c = tuple(int(CREAM[k] + (GOLD[k] - CREAM[k]) * t) for k in range(3)) + (255,)
+        c = tuple(int(navy_soft[k] + (navy[k] - navy_soft[k]) * t) for k in range(3)) + (255,)
         gd.line([(0, y), (w, y)], fill=c)
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).polygon(pts, fill=255)
     img.paste(grad, (0, 0), mask)
 
-    # wordmark block
     d = ImageDraw.Draw(img)
     x = 430
     max_w = w - x - 48
@@ -162,11 +164,11 @@ def draw_banner():
     f_tag = fit_font(d, tag, FONT_CN, 42, 22, max_w)
     f_small = fit_font(d, feat, FONT_CN, 26, 18, max_w)
 
-    d.text((x, 170), word, font=f_word, fill=WHITE)
+    d.text((x, 170), word, font=f_word, fill=navy)
     tw = d.textlength(word, font=f_word)
     d.rounded_rectangle([x, 318, x + tw, 326], radius=4, fill=GOLD)
-    d.text((x, 350), tag, font=f_tag, fill=(159, 182, 217))
-    d.text((x, 430), feat, font=f_small, fill=(120, 146, 186))
+    d.text((x, 350), tag, font=f_tag, fill=slate)
+    d.text((x, 430), feat, font=f_small, fill=faded)
     return img
 
 

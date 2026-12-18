@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner-hero.png" alt="skill-scout — 每一次动手，都用对的技能" width="100%"/>
+  <img src="assets/banner-hero.png" alt="skill-scout — 每一次动手，都用对的技能" width="640"/>
 </div>
 
 # skill-scout
